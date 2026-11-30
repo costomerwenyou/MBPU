@@ -19,6 +19,9 @@ import {
   Dna,
   BookOpen,
   CheckCircle2,
+  Download,
+  Eye,
+  Sparkles,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -52,6 +55,57 @@ export default function TalentTestPage() {
       title: "Self Analization",
       description:
         "Every participant receives a personalized subject-wise analytical evaluation highlighting key areas of improvement and strengths.",
+    },
+  ];
+
+  const previousPapers = [
+    {
+      id: "qp-1-em",
+      year: "2025-2026",
+      title: "MB TALENT TEST - 01",
+      medium: "English Medium",
+      subtitle: "Official Question Paper (2025–26)",
+      questions: "60 MCQs",
+      duration: "60 Mins",
+      marks: "240 Marks",
+      hasAnswerKey: false,
+      fileUrl: "/papers/TALENT%20TEST%20QP%20-%201%20(EM).pdf",
+      fileName: "TALENT TEST QP - 1 (EM).pdf",
+      badge: "2025–26 (EM)",
+      badgeColor: "bg-amber-100 text-amber-900 border-amber-300",
+      themeBorder: "hover:border-amber-400 hover:shadow-amber-100/60",
+    },
+    {
+      id: "qp-1-km",
+      year: "2025-2026",
+      title: "MB TALENT TEST - 01",
+      medium: "Kannada Medium",
+      subtitle: "Official Question Paper (2025–26)",
+      questions: "60 MCQs",
+      duration: "60 Mins",
+      marks: "240 Marks",
+      hasAnswerKey: false,
+      fileUrl: "/papers/TALENT%20TEST%20QP%20-%201%20(KM).pdf",
+      fileName: "TALENT TEST QP - 1 (KM).pdf",
+      badge: "2025–26 (KM)",
+      badgeColor: "bg-blue-100 text-blue-900 border-blue-300",
+      themeBorder: "hover:border-blue-400 hover:shadow-blue-100/60",
+    },
+    {
+      id: "qp-2-em",
+      year: "2024-2025",
+      title: "MB TALENT TEST - 02",
+      medium: "English Medium",
+      subtitle: "Official Question Paper (2024–25)",
+      questions: "60 MCQs",
+      duration: "60 Mins",
+      marks: "240 Marks",
+      hasAnswerKey: false,
+      fileUrl: "/papers/TALENT%20TEST%20QP%20-%202%20(EM).pdf",
+      fileName: "TALENT TEST QP - 2 (EM).pdf",
+      badge: "2024–25 (EM)",
+      badgeColor: "bg-emerald-100 text-emerald-900 border-emerald-300",
+      themeBorder: "hover:border-emerald-400 hover:shadow-emerald-100/60",
     },
   ];
 
@@ -147,7 +201,126 @@ export default function TalentTestPage() {
       <TalentTestHero />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10 mt-6 sm:mt-8">
-        {/* Exam Syllabus & Model Question Paper Section */}
+        {/* Previous Years Question Papers & Download Section */}
+        <section className="bg-white rounded-[24px] p-5 sm:p-8 border border-slate-200/80 shadow-md space-y-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-slate-200 pb-5">
+            <div>
+              <span className="text-xs font-black text-amber-600 uppercase tracking-widest block mb-1">
+                Free Download • Official Question Papers
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-[900] text-[#0b1f44] uppercase tracking-tight">
+                Previous Years Official Question Papers
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 font-medium mt-1">
+                Download official MB Talent Test question papers to practice speed, accuracy, and OMR exam patterns.
+              </p>
+            </div>
+            <div className="inline-flex items-center space-x-2 text-xs font-black text-emerald-900 bg-emerald-100 border border-emerald-300 px-3.5 py-1.5 rounded-full w-fit shrink-0">
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
+              <span>3 Sets Available</span>
+            </div>
+          </div>
+
+          {/* 3 Question Papers Card Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {previousPapers.map((paper) => (
+              <div
+                key={paper.id}
+                className={`bg-slate-50/70 hover:bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 ${paper.themeBorder} transition-all duration-200 shadow-xs hover:shadow-lg flex flex-col justify-between`}
+              >
+                <div className="space-y-4">
+                  {/* Top Bar with Badge & PDF indicator */}
+                  <div className="flex items-center justify-between">
+                    <span className={`text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full border ${paper.badgeColor}`}>
+                      {paper.badge}
+                    </span>
+                    <span className="text-[11px] font-bold text-slate-500 flex items-center gap-1 bg-white px-2 py-0.5 rounded-md border border-slate-200">
+                      <FileText className="h-3.5 w-3.5 text-red-500" />
+                      PDF Format
+                    </span>
+                  </div>
+
+                  {/* Title & Description */}
+                  <div>
+                    <h4 className="text-lg sm:text-xl font-black text-[#0b1f44] tracking-tight">
+                      {paper.title}
+                    </h4>
+                    <p className="text-xs text-slate-600 font-medium mt-1">
+                      {paper.subtitle}
+                    </p>
+                  </div>
+
+                  {/* Highlights Specs Grid */}
+                  <div className="grid grid-cols-2 gap-2 pt-1 text-xs">
+                    <div className="bg-white/90 p-2.5 rounded-xl border border-slate-200/80">
+                      <span className="text-[10px] text-slate-500 block uppercase font-bold">Questions</span>
+                      <strong className="text-[#0b1f44] font-black">{paper.questions}</strong>
+                    </div>
+                    <div className="bg-white/90 p-2.5 rounded-xl border border-slate-200/80">
+                      <span className="text-[10px] text-slate-500 block uppercase font-bold">Duration</span>
+                      <strong className="text-[#0b1f44] font-black">{paper.duration}</strong>
+                    </div>
+                    <div className="bg-white/90 p-2.5 rounded-xl border border-slate-200/80">
+                      <span className="text-[10px] text-slate-500 block uppercase font-bold">Marks</span>
+                      <strong className="text-[#0b1f44] font-black">{paper.marks}</strong>
+                    </div>
+                    <div className="bg-slate-100 p-2.5 rounded-xl border border-slate-200/80">
+                      <span className="text-[10px] text-slate-500 block uppercase font-bold">Medium</span>
+                      <strong className="text-[#0b1f44] font-black">{paper.medium}</strong>
+                    </div>
+                  </div>
+
+                  <p className="text-[11px] text-slate-500 font-medium leading-relaxed">
+                    Official 60-question paper covering Physics, Chemistry, Mathematics, Biology & English.
+                  </p>
+                </div>
+
+                {/* Actions: Download PDF & View Online */}
+                <div className="pt-5 mt-4 border-t border-slate-200/80 flex flex-col sm:flex-row gap-2">
+                  <a
+                    href={paper.fileUrl}
+                    download={paper.fileName}
+                    className="flex-1 inline-flex items-center justify-center space-x-2 py-2.5 px-4 rounded-xl bg-[#0b1f44] hover:bg-[#142d5f] text-white text-xs font-black uppercase tracking-wider transition-all shadow-md hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                  >
+                    <Download className="h-4 w-4 text-[#ffc233]" />
+                    <span>Download PDF</span>
+                  </a>
+
+                  <a
+                    href={paper.fileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center space-x-1.5 py-2.5 px-3.5 rounded-xl bg-white hover:bg-slate-100 text-[#0b1f44] border border-slate-300 text-xs font-bold transition-all hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                    title="Preview in browser"
+                  >
+                    <Eye className="h-4 w-4 text-slate-600" />
+                    <span>View</span>
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Exam Practice Tip Box */}
+          <div className="bg-gradient-to-r from-amber-50 via-orange-50/60 to-amber-50 border border-amber-200/80 rounded-2xl p-4 sm:p-5 flex items-start space-x-3.5">
+            <div className="p-2 bg-amber-200/70 text-amber-800 rounded-xl shrink-0 mt-0.5">
+              <Sparkles className="h-4 w-4" />
+            </div>
+            <div className="space-y-1">
+              <h5 className="text-xs sm:text-sm font-extrabold text-[#0b1f44] uppercase tracking-wide">
+                How to Practice with Previous Year Papers:
+              </h5>
+              <p className="text-xs text-slate-700 leading-relaxed font-medium">
+                Print out the question paper, set a strict timer for 60 minutes without textbooks or calculators, and bubble your answers on an OMR sheet. Regular practice with authentic previous papers builds exam confidence and time management for the actual scholarship test!
+              </p>
+              <p className="text-[11px] text-amber-800 font-semibold pt-0.5">
+                Note: Answer keys are released on examination day or available directly at the college admissions office.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Official Exam Syllabus Section */}
         <section className="bg-white rounded-[24px] p-5 sm:p-8 border border-slate-200/80 shadow-md space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-slate-200 pb-5">
             <div>
@@ -155,106 +328,67 @@ export default function TalentTestPage() {
                 60 Questions • 60 Minutes • +4 Marks
               </span>
               <h3 className="text-2xl sm:text-3xl font-[900] text-[#0b1f44] uppercase tracking-tight">
-                Exam Syllabus & Model Question Paper
+                Official Exam Syllabus
               </h3>
+              <p className="text-xs sm:text-sm text-slate-600 font-medium mt-1">
+                Detailed subject-wise topics for 10th standard (including foundational 9th standard chapters).
+              </p>
             </div>
-            <div className="inline-flex items-center space-x-2 text-xs font-black text-emerald-900 bg-emerald-100 border border-emerald-300 px-3.5 py-1.5 rounded-full w-fit">
+            <div className="inline-flex items-center space-x-2 text-xs font-black text-emerald-900 bg-emerald-100 border border-emerald-300 px-3.5 py-1.5 rounded-full w-fit shrink-0">
               <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
-              <span>Syllabus Released</span>
+              <span>5 Subjects Covered</span>
             </div>
           </div>
 
-          {/* Model Question Paper & Blueprint Notification Box */}
-          <div className="bg-gradient-to-r from-amber-50/90 via-orange-50/60 to-amber-50/90 border border-amber-300 rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex items-start space-x-3.5 text-center sm:text-left">
-              <div className="p-2.5 bg-amber-200/70 text-amber-800 rounded-xl shrink-0 hidden sm:block">
-                <FileText className="h-5 w-5" />
-              </div>
-              <div className="space-y-1">
-                <h4 className="text-base font-extrabold text-[#0b1f44]">
-                  Model Question Papers & Sample OMR Answer Sheets
-                </h4>
-                <p className="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">
-                  Official practice question paper sets, detailed subject blueprints, and printable sample OMR test sheets designed by senior PU professors will be released and downloadable here soon.
-                </p>
-              </div>
-            </div>
-
-            <div className="shrink-0">
-              <span className="inline-flex items-center space-x-1.5 px-4 py-2.5 rounded-full bg-[#ffc233] text-[#0b1f44] text-xs font-black uppercase tracking-wider shadow-md">
-                <AlertCircle className="h-4 w-4" />
-                <span>To Be Given Soon</span>
-              </span>
-            </div>
-          </div>
-
-          {/* Syllabus Scope */}
-          <div className="space-y-4 pt-1">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
-              <div>
-                <h4 className="text-base sm:text-lg font-black text-[#0b1f44] uppercase tracking-wide">
-                  Official Exam Syllabus
-                </h4>
-                <p className="text-xs sm:text-sm text-slate-600 font-medium">
-                  Detailed subject-wise topics for 10th standard (including foundational 9th standard chapters)
-                </p>
-              </div>
-              <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-black uppercase tracking-wider self-start sm:self-auto shadow-xs">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700" />
-                <span>5 Subjects Covered</span>
-              </span>
-            </div>
-
-            {/* Subject-Wise Syllabus Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 pt-1">
-              {syllabusData.map((item, idx) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={idx}
-                    className={`bg-slate-50/70 hover:bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 ${item.theme.cardBorder} transition-all duration-200 shadow-xs hover:shadow-md flex flex-col justify-between`}
-                  >
-                    <div>
-                      {/* Subject Card Header */}
-                      <div className="flex items-center justify-between pb-3.5 border-b border-slate-200/80 mb-4">
-                        <div className="flex items-center space-x-3">
-                          <div className={`p-2.5 rounded-xl border ${item.theme.iconBg}`}>
-                            <Icon className="h-5 w-5" />
-                          </div>
-                          <div>
-                            <h5 className="text-base sm:text-lg font-black text-[#0b1f44] uppercase tracking-tight">
-                              {item.subject}
-                            </h5>
-                            <span className="text-[11px] font-bold text-slate-500 block">
-                              {item.topics.length} {item.topics.length === 1 ? "Topic" : "Chapters"}
-                            </span>
-                          </div>
+          {/* Subject-Wise Syllabus Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 pt-1">
+            {syllabusData.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={idx}
+                  className={`bg-slate-50/70 hover:bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 ${item.theme.cardBorder} transition-all duration-200 shadow-xs hover:shadow-md flex flex-col justify-between`}
+                >
+                  <div>
+                    {/* Subject Card Header */}
+                    <div className="flex items-center justify-between pb-3.5 border-b border-slate-200/80 mb-4">
+                      <div className="flex items-center space-x-3">
+                        <div className={`p-2.5 rounded-xl border ${item.theme.iconBg}`}>
+                          <Icon className="h-5 w-5" />
                         </div>
-
-                        <span
-                          className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full border ${item.theme.badge}`}
-                        >
-                          {item.subject}
-                        </span>
+                        <div>
+                          <h5 className="text-base sm:text-lg font-black text-[#0b1f44] uppercase tracking-tight">
+                            {item.subject}
+                          </h5>
+                          <span className="text-[11px] font-bold text-slate-500 block">
+                            {item.topics.length} {item.topics.length === 1 ? "Topic" : "Chapters"}
+                          </span>
+                        </div>
                       </div>
 
-                      {/* Topic List */}
-                      <ul className="space-y-2">
-                        {item.topics.map((topic, tIdx) => (
-                          <li
-                            key={tIdx}
-                            className="flex items-start space-x-2.5 text-xs sm:text-sm text-slate-700 font-medium leading-snug"
-                          >
-                            <span className={`h-1.5 w-1.5 rounded-full ${item.theme.dot} mt-1.5 shrink-0`} />
-                            <span>{topic}</span>
-                          </li>
-                        ))}
-                      </ul>
+                      <span
+                        className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full border ${item.theme.badge}`}
+                      >
+                        {item.subject}
+                      </span>
                     </div>
+
+                    {/* Topic List */}
+                    <ul className="space-y-2">
+                      {item.topics.map((topic, tIdx) => (
+                        <li
+                          key={tIdx}
+                          className="flex items-start space-x-2.5 text-xs sm:text-sm text-slate-700 font-medium leading-snug"
+                        >
+                          <span className={`h-1.5 w-1.5 rounded-full ${item.theme.dot} mt-1.5 shrink-0`} />
+                          <span>{topic}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                );
-              })}
-            </div>
+                </div>
+              );
+            })}
           </div>
         </section>
 
