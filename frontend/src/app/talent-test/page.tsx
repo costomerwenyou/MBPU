@@ -60,6 +60,54 @@ export default function TalentTestPage() {
 
   const previousPapers = [
     {
+      id: "model-qp-1",
+      year: "2026-27",
+      title: "MB TALENT TEST - MODEL QP 01",
+      medium: "English Medium",
+      subtitle: "Official Model Question Paper (Set 01)",
+      questions: "60 MCQs",
+      duration: "60 Mins",
+      marks: "240 Marks",
+      hasAnswerKey: false,
+      fileUrl: "/papers/MB%20TALENT%20TEST%20MODEL%20QP-1_WITH_FRONT_COVER.pdf",
+      fileName: "MB TALENT TEST MODEL QP-1_WITH_FRONT_COVER.pdf",
+      badge: "Model QP - 01",
+      badgeColor: "bg-purple-100 text-purple-900 border-purple-300",
+      themeBorder: "hover:border-purple-400 hover:shadow-purple-100/60",
+    },
+    {
+      id: "model-qp-2",
+      year: "2026 - 2027",
+      title: "MB TALENT TEST - MODEL QP 02",
+      medium: "English Medium",
+      subtitle: "Official Model Question Paper (Set 02)",
+      questions: "60 MCQs",
+      duration: "60 Mins",
+      marks: "240 Marks",
+      hasAnswerKey: false,
+      fileUrl: "/papers/MB%20TALENT%20TEST%20MODEL%20QP-2_WITH_FRONT_COVER.pdf",
+      fileName: "MB TALENT TEST MODEL QP-2_WITH_FRONT_COVER.pdf",
+      badge: "Model QP - 02",
+      badgeColor: "bg-indigo-100 text-indigo-900 border-indigo-300",
+      themeBorder: "hover:border-indigo-400 hover:shadow-indigo-100/60",
+    },
+    {
+      id: "model-qp-3",
+      year: "2026-2027",
+      title: "MB TALENT TEST - MODEL QP 03",
+      medium: "English Medium",
+      subtitle: "Official Model Question Paper (Set 03)",
+      questions: "60 MCQs",
+      duration: "60 Mins",
+      marks: "240 Marks",
+      hasAnswerKey: false,
+      fileUrl: "/papers/MB%20TALENT%20TEST%20MODEL%20QP-3_WITH_FRONT_COVER.pdf",
+      fileName: "MB TALENT TEST MODEL QP-3_WITH_FRONT_COVER.pdf",
+      badge: "Model QP - 03",
+      badgeColor: "bg-rose-100 text-rose-900 border-rose-300",
+      themeBorder: "hover:border-rose-400 hover:shadow-rose-100/60",
+    },
+    {
       id: "qp-1-em",
       year: "2025-2026",
       title: "MB TALENT TEST - 01",
@@ -206,18 +254,18 @@ export default function TalentTestPage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-slate-200 pb-5">
             <div>
               <span className="text-xs font-black text-amber-600 uppercase tracking-widest block mb-1">
-                Free Download • Official Question Papers
+                Free Download • Model & Previous Question Papers
               </span>
               <h3 className="text-2xl sm:text-3xl font-[900] text-[#0b1f44] uppercase tracking-tight">
-                Previous Years Official Question Papers
+                Model & Previous Years Question Papers
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 font-medium mt-1">
-                Download official MB Talent Test question papers to practice speed, accuracy, and OMR exam patterns.
+                Download official MB Talent Test model papers and previous years question papers to practice speed, accuracy, and OMR exam patterns.
               </p>
             </div>
             <div className="inline-flex items-center space-x-2 text-xs font-black text-emerald-900 bg-emerald-100 border border-emerald-300 px-3.5 py-1.5 rounded-full w-fit shrink-0">
               <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
-              <span>3 Sets Available</span>
+              <span>{previousPapers.length} Sets Available</span>
             </div>
           </div>
 
